@@ -43,11 +43,14 @@ static int	found_newline(char *cache)
 
 static void	fill_cache(int fd, char **cache)
 {
-	char	buffer[BUFFER_SIZE + 1];
+	char	*buffer;
 	int		nbytes;
 	int		i;
 
 	nbytes = 1;
+	buffer = (char *)malloc((BUFFER_SIZE + 1) * sizeof(char));
+	if (!buffer)
+		return ;
 	while (!found_newline(*cache) && nbytes != 0)
 	{
 		i = 0;
@@ -64,6 +67,7 @@ static void	fill_cache(int fd, char **cache)
 		else
 			*cache = ft_strdup(buffer);
 	}
+	free(buffer);
 }
 
 char	*get_next_line(int fd)
