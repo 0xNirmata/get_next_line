@@ -1,6 +1,12 @@
 #include <stdio.h>
 #include "get_next_line.h"
 
+/*int	main(void)
+{
+	printf("str -> %s\n", get_next_line(0));
+	return (0);
+}*/
+
 int	main(int ac, char **av)
 {
 	int		fd;
@@ -14,12 +20,8 @@ int	main(int ac, char **av)
 	}
 	fd = open(av[1], O_RDONLY);
 	line = NULL;
-	 i = 0;
-	while (1)
+	while ((line = get_next_line(fd)))
 	{
-		line = get_next_line(fd);
-		if (!line)
-			break ;
 		printf("line %d ; str -> %s\n\n", i, line);
 		free(line);
 		i++;

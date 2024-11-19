@@ -96,7 +96,7 @@ char	*ft_strjoin(char const *s1, char const *s2)
 		return (sub);
 	i = 0;
 	ft_memmove(sub, s1, flen);
-	ft_memmove(sub, s2, flen);
+	ft_memmove(sub + flen, s2, slen);
 	sub[flen + slen] = '\0';
 	free((void *)s1);
 	return (sub);
